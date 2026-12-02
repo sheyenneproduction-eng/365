@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>365 · Move every day in 2027</title>
+<meta name="description" content="Move every single day of 2027. Check off each day, track your weight and waist. Free, no account.">
+<meta name="theme-color" content="#F0532D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="365">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+  <header class="head">
+    <div class="logo">365</div>
+    <div class="right">
+      <b id="dayLabel">Day 1</b>
+      <span id="countLabel">0 days moved</span><br>
+      <span id="dateLabel"></span>
+    </div>
+  </header>
+
+  <div class="spacer"></div>
+  <section class="cal" id="cal" aria-label="Your year"></section>
+  <div class="spacer"></div>
+
+  <section class="foot">
+    <button class="s" id="tileWeight" type="button">
+      <span class="l">Weight</span>
+      <span class="v" id="wVal">–</span>
+      <span class="ch" id="wCh">Add</span>
+    </button>
+    <button class="s" id="tileWaist" type="button">
+      <span class="l">Waist</span>
+      <span class="v" id="cVal">–</span>
+      <span class="ch" id="cCh">Add</span>
+    </button>
+  </section>
+
+  <button class="btn" id="moveBtn" type="button"><span class="tick">✓</span><span id="moveText">I moved today</span></button>
+</main>
+
+<!-- Measurements screen: inputs sit at the top so the keyboard never hides them -->
+<section id="log" class="screen" hidden>
+  <div class="bar">
+    <button class="back" id="closeLog" type="button">‹ Back</button>
+    <div class="units" role="group" aria-label="Units">
+      <button type="button" data-units="metric">kg · cm</button>
+      <button type="button" data-units="imperial">lb · in</button>
+    </div>
+  </div>
+  <h2>Today's measurements</h2>
+  <form id="logForm" autocomplete="off">
+    <label class="field">
+      <span>Weight</span>
+      <input id="inW" type="number" inputmode="decimal" step="0.1" min="0" placeholder="0.0">
+      <em id="unitW">kg</em>
+    </label>
+    <label class="field">
+      <span>Waist</span>
+      <input id="inC" type="number" inputmode="decimal" step="0.5" min="0" placeholder="0">
+      <em id="unitC">cm</em>
+    </label>
+    <button class="save" type="submit">Save ›</button>
+  </form>
+
+  <h3>History</h3>
+  <ul class="hist" id="hist"></ul>
+
+  <p class="backup">Your data stays on this phone.
+    <button type="button" id="exportBtn" class="link">Back up ›</button>
+    <button type="button" id="importBtn" class="link">Restore ›</button>
+    <input type="file" id="importFile" accept="application/json" hidden>
+  </p>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
